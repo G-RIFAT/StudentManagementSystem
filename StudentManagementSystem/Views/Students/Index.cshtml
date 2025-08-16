@@ -1,0 +1,56 @@
+﻿@model StudentManagementSystem.Models.StudentsIndexVM
+@{
+    ViewData["Title"] = "Students";
+}
+
+<h1 class="mb-3">Students</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input name="search" value="@Model.Search" class="form-control" placeholder="Search by name..." />
+    </div>
+    <div class="col-auto form-check align-self-center">
+        <input class="form-check-input" type="checkbox" id="adultsOnly" name="adultsOnly" value="true" @(Model.AdultsOnly ? "checked" : "") />
+        <label class="form-check-label" for="adultsOnly">Adults only (Age &gt; 18)</label>
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-primary" type="submit">Apply</button>
+        <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Students")">Clear</a>
+    </div>
+    <div class="col-12 mt-2">
+        <span class="badge bg-secondary">Total: @Model.TotalCount</span>
+        <span class="badge bg-info text-dark">Adults: @Model.AdultsCount</span>
+    </div>
+</form>
+
+<p>
+    <a class="btn btn-success" href="@Url.Action("Create", "Students")">Add New Student</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>First</th>
+            <th>Last</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th></th> <!-- Actions -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model.Students)
+        {
+            <tr>
+                <td>@s.FirstName</td>
+                <td>@s.LastName</td>
+                <td>@s.Email</td>
+                <td>@s.Age</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
